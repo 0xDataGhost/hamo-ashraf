@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>خطة الطريق — من الصفر لأول عميل فريلانس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Reem+Kufi:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#12211c;
+    --paper:#f6f4ec;
+    --paper-2:#fffdf7;
+    --moss:#3f6b52;
+    --moss-deep:#2b4a39;
+    --clay:#c96b3f;
+    --gold:#d8a441;
+    --line:#dcd8c8;
+    --muted:#6f7a70;
+    --shadow:0 1px 0 rgba(18,33,28,.04),0 8px 24px -12px rgba(18,33,28,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Cairo',system-ui,sans-serif;
+    background:var(--paper);
+    color:var(--ink);
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+  /* HERO */
+  .hero{
+    position:relative;
+    padding:64px 22px 54px;
+    background:
+      radial-gradient(1200px 400px at 80% -10%, rgba(63,107,82,.10), transparent 60%),
+      radial-gradient(900px 380px at 5% 0%, rgba(201,107,63,.08), transparent 55%),
+      var(--paper);
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+    background-size:34px 34px;
+    opacity:.25;
+    -webkit-mask-image:radial-gradient(600px 300px at 70% 20%,#000,transparent 75%);
+    mask-image:radial-gradient(600px 300px at 70% 20%,#000,transparent 75%);
+  }
+  .hero-inner{position:relative;max-width:920px;margin:0 auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:9px;
+    font-family:'Reem Kufi';font-weight:600;font-size:.82rem;letter-spacing:.02em;
+    color:var(--moss-deep);
+    background:rgba(63,107,82,.09);
+    border:1px solid rgba(63,107,82,.22);
+    padding:7px 15px;border-radius:100px;
+    margin-bottom:22px;
+  }
+  .eyebrow .dot{width:8px;height:8px;border-radius:50%;background:var(--clay);box-shadow:0 0 0 4px rgba(201,107,63,.18)}
+  h1.title{
+    font-family:'Reem Kufi';font-weight:700;
+    font-size:clamp(2.1rem,6vw,3.5rem);
+    line-height:1.15;letter-spacing:-.01em;
+    color:var(--ink);
+    margin-bottom:16px;
+  }
+  h1.title .accent{color:var(--moss);position:relative;white-space:nowrap}
+  h1.title .accent::after{
+    content:"";position:absolute;right:0;left:0;bottom:2px;height:.42em;
+    background:linear-gradient(90deg,rgba(216,164,65,.5),rgba(216,164,65,.18));
+    z-index:-1;border-radius:3px;
+  }
+  .lede{font-size:1.08rem;color:#40514a;max-width:640px;margin-bottom:28px}
+  .hero-stats{display:flex;flex-wrap:wrap;gap:14px;margin-top:6px}
+  .stat{
+    background:var(--paper-2);border:1px solid var(--line);border-radius:14px;
+    padding:14px 18px;min-width:130px;box-shadow:var(--shadow);
+  }
+  .stat b{display:block;font-family:'Reem Kufi';font-size:1.5rem;color:var(--moss-deep);line-height:1}
+  .stat span{font-size:.8rem;color:var(--muted)}
+
+  /* SECTION SHELL */
+  section{padding:52px 0}
+  .kicker{
+    font-family:'Reem Kufi';font-weight:600;color:var(--clay);
+    font-size:.86rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px;
+    display:flex;align-items:center;gap:10px;
+  }
+  .kicker::before{content:"";width:26px;height:2px;background:var(--clay);border-radius:2px}
+  h2.sec{font-family:'Reem Kufi';font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);margin-bottom:10px}
+  .sec-note{color:var(--muted);max-width:640px;margin-bottom:30px}
+
+  /* VERDICT CARD */
+  .verdict{
+    background:linear-gradient(135deg,var(--moss-deep),var(--moss));
+    color:#f3f7f2;border-radius:22px;padding:32px 30px;
+    box-shadow:0 20px 40px -20px rgba(43,74,57,.6);
+    position:relative;overflow:hidden;
+  }
+  .verdict::after{
+    content:"";position:absolute;left:-40px;bottom:-40px;width:200px;height:200px;
+    background:radial-gradient(circle,rgba(216,164,65,.35),transparent 65%);
+  }
+  .verdict h3{font-family:'Reem Kufi';font-size:1.35rem;margin-bottom:12px;position:relative}
+  .verdict p{color:#dbe7dd;margin-bottom:10px;position:relative}
+  .verdict .tag{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;padding:5px 13px;border-radius:100px;font-size:.82rem;margin:4px 4px 0 0;font-weight:600}
+
+  /* TIMELINE */
+  .timeline{position:relative;margin-top:10px;padding-right:6px}
+  .phase{
+    position:relative;
+    background:var(--paper-2);
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:26px 26px 26px 26px;
+    margin-bottom:20px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .phase::before{
+    content:"";position:absolute;top:0;right:0;width:6px;height:100%;
+    background:var(--phase-color,var(--moss));
+  }
+  .phase-head{display:flex;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+  .phase-num{
+    flex:none;
+    width:56px;height:56px;border-radius:16px;
+    background:var(--phase-soft,rgba(63,107,82,.1));
+    color:var(--phase-color,var(--moss-deep));
+    display:grid;place-items:center;
+    font-family:'Reem Kufi';font-weight:700;font-size:.72rem;text-align:center;line-height:1.1;
+    border:1px solid var(--phase-color,var(--moss));
+  }
+  .phase-num b{font-size:1.35rem;display:block}
+  .phase-meta{flex:1;min-width:200px}
+  .phase-meta h3{font-family:'Reem Kufi';font-size:1.3rem;margin-bottom:3px}
+  .phase-when{font-size:.85rem;color:var(--muted);font-weight:600}
+  .phase-goal{
+    display:inline-block;margin-top:2px;
+    font-size:.8rem;font-weight:700;color:var(--phase-color,var(--moss-deep));
+    background:var(--phase-soft,rgba(63,107,82,.1));
+    padding:4px 12px;border-radius:100px;
+  }
+  .phase-body{margin-top:14px}
+  .phase-body h4{
+    font-family:'Reem Kufi';font-size:.95rem;color:var(--ink);margin:14px 0 8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .phase-body h4 .ic{font-size:1.05rem}
+  ul.clean{list-style:none;display:grid;gap:8px}
+  ul.clean li{position:relative;padding-right:24px;font-size:.96rem;color:#3b4a42}
+  ul.clean li::before{
+    content:"";position:absolute;right:4px;top:.62em;width:8px;height:8px;border-radius:50%;
+    background:var(--phase-color,var(--moss));
+  }
+  .callout{
+    margin-top:14px;background:rgba(216,164,65,.12);border:1px solid rgba(216,164,65,.4);
+    border-radius:14px;padding:14px 16px;font-size:.92rem;color:#6a531d;
+  }
+  .callout b{color:#4d3c12}
+  .money{
+    margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+    background:rgba(201,107,63,.09);border:1px dashed rgba(201,107,63,.45);
+    border-radius:14px;padding:13px 16px;
+  }
+  .money .badge{background:var(--clay);color:#fff;font-weight:700;font-size:.78rem;padding:5px 12px;border-radius:100px;white-space:nowrap}
+  .money span{font-size:.92rem;color:#7a4126;font-weight:600}
+
+  /* SKILL STACK */
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .scard{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow)}
+  .scard .ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:1.3rem;margin-bottom:12px}
+  .scard h3{font-family:'Reem Kufi';font-size:1.1rem;margin-bottom:6px}
+  .scard p{font-size:.9rem;color:var(--muted)}
+  .scard .lvl{margin-top:12px;font-size:.78rem;font-weight:700;color:var(--moss-deep);background:rgba(63,107,82,.1);display:inline-block;padding:4px 11px;border-radius:100px}
+
+  /* PLATFORM ROW */
+  .plat{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+  .pbox{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow);position:relative}
+  .pbox h3{font-family:'Reem Kufi';font-size:1.2rem;margin-bottom:4px;display:flex;align-items:center;gap:10px}
+  .pbox .sub{font-size:.82rem;color:var(--clay);font-weight:700;margin-bottom:12px}
+  .pbox ul{list-style:none;display:grid;gap:7px}
+  .pbox li{font-size:.9rem;color:#3b4a42;padding-right:20px;position:relative}
+  .pbox li::before{content:"↳";position:absolute;right:0;color:var(--moss);font-weight:700}
+
+  /* CTA / FOOT */
+  .foot{
+    margin-top:20px;background:linear-gradient(135deg,#1a2e25,#2b4a39);
+    color:#eaf1ec;border-radius:22px;padding:34px 30px;text-align:center;
+  }
+  .foot h3{font-family:'Reem Kufi';font-size:1.4rem;margin-bottom:10px}
+  .foot p{color:#c4d4c8;max-width:560px;margin:0 auto 6px}
+  .sign{margin-top:22px;font-size:.82rem;color:var(--muted);text-align:center;padding-bottom:40px}
+
+  /* rules row */
+  .rulecard{background:var(--paper-2);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:var(--shadow)}
+  .rulecard h3{font-family:'Reem Kufi';font-size:1.15rem;margin-bottom:14px;display:flex;gap:9px;align-items:center}
+  .rule{display:flex;gap:14px;align-items:flex-start;padding:12px 0;border-bottom:1px dashed var(--line)}
+  .rule:last-child{border-bottom:none}
+  .rule .when{flex:none;background:var(--moss);color:#fff;font-weight:700;font-size:.76rem;padding:6px 12px;border-radius:10px;white-space:nowrap;min-width:96px;text-align:center}
+  .rule .what{font-size:.94rem;color:#3b4a42}
+  .rule .what b{color:var(--ink)}
+
+  @media(max-width:680px){
+    .grid2,.plat{grid-template-columns:1fr}
+    .hero{padding:46px 20px 40px}
+    .phase{padding:22px 18px}
+    .rule{flex-direction:column;gap:6px}
+    .rule .when{min-width:0}
+  }
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <span class="eyebrow"><span class="dot"></span> خطة طريق — ميديا باينج + تسويق رقمي</span>
+    <h1 class="title">من أول محاضرة<br>لحد <span class="accent">أول عميل بيدفعلك</span></h1>
+    <p class="lede">خطة مبنية على الكورس اللي هتبدأه (٢٤ محاضرة ميديا باينج) — بتقولك تتعلم إيه معاه، إمتى بالظبط تنزل تدوّر على شغل، وبأي ترتيب تفتح مستقل وأب وورك. مش لازم تخلّص الكورس عشان تبدأ تكسب.</p>
+    <div class="hero-stats">
+      <div class="stat"><b>~٤</b><span>شهور للجاهزية</span></div>
+      <div class="stat"><b>٥</b><span>مراحل واضحة</span></div>
+      <div class="stat"><b>$١٥–٣٥</b><span>سعر الساعة للمبتدئ</span></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- VERDICT -->
+  <section class="reveal" style="padding-top:44px">
+    <div class="verdict">
+      <h3>قراءة سريعة للكورس ده قبل ما تبدأ</h3>
+      <p>الكورس ده تركيزه كله على <b>الإعلانات الممولة (Media Buying)</b>: فيسبوك، إنستجرام، تيك توك، سناب، جوجل، ولينكدإن — وبيطبّقهم على مجالات حقيقية (ملابس، تجميل، عقارات، عيادات، كورسات، تجارة إلكترونية). ده مسار قوي وفيه طلب، بس هو <b>تخصص واحد</b> جوّه التسويق.</p>
+      <p>عشان تبقى ميديا باير الشركات تدفعله أكتر، لازم تضيف عليه حاجتين الكورس مش مركّز عليهم: <b>أساسيات التسويق والاستراتيجية</b> + <b>صناعة المحتوى الإعلاني (Creative)</b>. الخطة دي بتدمج التلاتة.</p>
+      <span class="tag">فيسبوك و إنستجرام</span><span class="tag">تيك توك</span><span class="tag">جوجل ads</span><span class="tag">سناب</span><span class="tag">لينكدإن</span><span class="tag">+ استراتيجية</span><span class="tag">+ كرييتف</span>
+    </div>
+  </section>
+
+  <!-- TIMELINE -->
+  <section class="reveal">
+    <div class="kicker">الخط الزمني</div>
+    <h2 class="sec">الخمس مراحل — خطوة بخطوة</h2>
+    <p class="sec-note">كل مرحلة ليها هدف واحد واضح، وعلامة تقولك إمتى تعدّي للي بعدها. المبلغ اللي جنب علامة الدولار هو أول ما تقدر تكسبه في المرحلة دي.</p>
+
+    <div class="timeline">
+
+      <!-- PHASE 1 -->
+      <div class="phase" style="--phase-color:#3f6b52;--phase-soft:rgba(63,107,82,.1)">
+        <div class="phase-head">
+          <div class="phase-num"><b>١</b>الأساس</div>
+          <div class="phase-meta">
+            <h3>الأساسيات + بداية الكورس</h3>
+            <div class="phase-when">الأسابيع ١–٣ · حوالي ٣ أسابيع</div>
+            <span class="phase-goal">الهدف: تفهم اللعبة قبل ما تلعب</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <h4><span class="ic">▸</span> تتعلم إيه</h4>
+          <ul class="clean">
+            <li>أساسيات التسويق: الجمهور المستهدف، الـ 4Ps، القمع التسويقي، القيمة المضافة (اللي شرحناها قبل كده — ثبّتها).</li>
+            <li>ابدأ الكورس بالترتيب: محاضرة ١ (المقدمة) + ٢ و٣ و٤ (إعلانات فيسبوك وإنستجرام بأجزائها).</li>
+            <li>افتح حساب Meta Business Suite و Ads Manager وتفرّج عليهم من غير ما تصرف حاجة.</li>
+            <li>مصدر مجاني يكمّل الكورس: شهادة <b>Meta Blueprint</b> (مجانية ومحدّثة).</li>
+          </ul>
+          <div class="callout">💡 <b>ميزة الـ AI معاك:</b> أي مصطلح مش فاهمه في المحاضرة، اسأل الـ AI يشرحهولك بمثال. ده هيخلّيك تفهم أسرع ٣ مرات من أي حد بياخد نفس الكورس.</div>
+          <div class="money"><span class="badge">الكسب دلوقتي: صفر</span><span>دي مرحلة تعلّم بحت — متستعجلش على الفلوس، الأساس ده هو اللي هيفرّقك بعدين.</span></div>
+        </div>
+      </div>
+
+      <!-- PHASE 2 -->
+      <div class="phase" style="--phase-color:#c96b3f;--phase-soft:rgba(201,107,63,.1)">
+        <div class="phase-head">
+          <div class="phase-num" style="border-color:#c96b3f;color:#a8531f"><b>٢</b>التمكّن</div>
+          <div class="phase-meta">
+            <h3>تعمّق في المنصات + أول تطبيق</h3>
+            <div class="phase-when">الأسابيع ٤–٧ · حوالي ٤ أسابيع</div>
+            <span class="phase-goal" style="color:#a8531f;background:rgba(201,107,63,.1)">الهدف: تعرف تعمل حملة بإيدك</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <h4><span class="ic">▸</span> تتعلم إيه</h4>
+          <ul class="clean">
+            <li>كمّل الكورس: تيك توك (٨)، سناب (٩)، جوجل (١١، ١٢)، لينكدإن (١٣)، وإنشاء خطة إعلانات (١٤).</li>
+            <li>محاضرة الذكاء الاصطناعي (١٥) — مهمة جداً ليك، اربطها بأدوات الـ AI اللي معاك.</li>
+            <li>اتعلم صناعة الكرييتف: تصميم بسيط على <b>Canva</b> + كتابة نص إعلان (copywriting) بمساعدة الـ AI.</li>
+            <li>اعمل <b>حملة وهمية كاملة</b> لمنتج متخيّل: جمهور + ميزانية + ٣ تصميمات + نص إعلان. من غير ما تنشرها.</li>
+          </ul>
+          <div class="callout">💡 <b>مهم:</b> الميديا باير الشاطر مش اللي بيضغط أزرار — هو اللي بيفهم الحملة بتحقق ربح إزاي. ركّز على المصطلحات دي: <b>CPA</b> (تكلفة العميل)، <b>ROAS</b> (العائد على الإعلان)، <b>CTR</b> (نسبة النقر).</div>
+          <div class="money"><span class="badge">الكسب دلوقتي: تدريب</span><span>ممكن تعرض تعمل حملة <b>ببلاش أو بمبلغ رمزي</b> لمحل يعرفه حد من معارفك — عشان الخبرة مش الفلوس.</span></div>
+        </div>
+      </div>
+
+      <!-- PHASE 3 -->
+      <div class="phase" style="--phase-color:#d8a441;--phase-soft:rgba(216,164,65,.14)">
+        <div class="phase-head">
+          <div class="phase-num" style="border-color:#d8a441;color:#8a6a17"><b>٣</b>الإثبات</div>
+          <div class="phase-meta">
+            <h3>ابنِ بورتفوليو ومشاريع حقيقية</h3>
+            <div class="phase-when">الأسابيع ٨–١١ · حوالي ٤ أسابيع</div>
+            <span class="phase-goal" style="color:#8a6a17;background:rgba(216,164,65,.14)">الهدف: يبقى معاك شغل تعرضه</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <h4><span class="ic">▸</span> تتعلم وتعمل إيه</h4>
+          <ul class="clean">
+            <li>خلّص محاضرات التطبيق على المجالات: ملابس (١٧)، تجميل (١٩)، عقارات (٢٢)، عيادات (٢١)، تجارة إلكترونية (١٦)، كورسات (٢٣).</li>
+            <li>اختار <b>مجال واحد تتخصص فيه</b> (مثلاً الملابس زي ما قلت) — التخصص بيخلّي قيمتك أعلى.</li>
+            <li>اعمل <b>٢–٣ حالات دراسية (Case Studies)</b>: "صفحة ملابس متخيّلة — الهدف، الجمهور، التصميمات، الخطة، النتيجة المتوقعة".</li>
+            <li>لو قدرت، اشتغل مع محل حقيقي واحد (حتى مجاناً) واطلع بأرقام حقيقية — دي أقوى ورقة معاك.</li>
+          </ul>
+          <div class="callout">💡 <b>سر التوظيف:</b> اللي بيتقبل مش اللي عنده شهادة — اللي عنده <b>بورتفوليو بيقول "أنا عملت كذا وطلعت النتيجة دي"</b>. البورتفوليو ده هو تذكرتك للشغل.</div>
+          <div class="money"><span class="badge">أول فلوس ممكنة</span><span>هنا ممكن تمسك <b>أول عميل صغير مدفوع</b> من دايرة معارفك أو السوشيال — محل ملابس، مطعم، أو صفحة منتج.</span></div>
+        </div>
+      </div>
+
+      <!-- PHASE 4 -->
+      <div class="phase" style="--phase-color:#2b6d8c;--phase-soft:rgba(43,109,140,.1)">
+        <div class="phase-head">
+          <div class="phase-num" style="border-color:#2b6d8c;color:#1f5069"><b>٤</b>النزول</div>
+          <div class="phase-meta">
+            <h3>افتح البروفايلات وانزل السوق</h3>
+            <div class="phase-when">الأسابيع ١٢–١٦ · حوالي شهر</div>
+            <span class="phase-goal" style="color:#1f5069;background:rgba(43,109,140,.1)">الهدف: أول عميل من منصات الفريلانس</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <h4><span class="ic">▸</span> إزاي تنزل صح</h4>
+          <ul class="clean">
+            <li>ابدأ بـ <b>مستقل و خمسات</b> (سوق عربي أسهل للبداية والمنافسة فيه أرحم للمبتدئ).</li>
+            <li>بعدها بأسبوعين افتح <b>Upwork</b> — بس بروفايل محترف وبورتفوليو جاهز (مش قبل كده).</li>
+            <li>البروفايل: صورة محترمة + عنوان واضح ("ميديا باير متخصص إعلانات ملابس") + ٣ نماذج شغل + وصف يركّز على النتيجة.</li>
+            <li>قدّم على شغل <b>صغير ورخيص في الأول</b> عشان تجمع تقييمات — التقييمات هي رأس مالك على المنصات دي.</li>
+          </ul>
+          <div class="callout">💡 <b>ترتيب المنصات مهم:</b> مستقل/خمسات أول (تكسب ثقة وتقييمات بالعربي) ← بعدها Upwork للعملاء الأجانب اللي بيدفعوا بالدولار. متبدأش بـ Upwork وإنت لسه فاضي البروفايل.</div>
+          <div class="money"><span class="badge">$٥–١٥ / ساعة</span><span>أول عملاء حقيقيين. المبلغ صغير بس ده طبيعي — الهدف دلوقتي التقييمات مش الربح الكبير.</span></div>
+        </div>
+      </div>
+
+      <!-- PHASE 5 -->
+      <div class="phase" style="--phase-color:#7a4bb5;--phase-soft:rgba(122,75,181,.1)">
+        <div class="phase-head">
+          <div class="phase-num" style="border-color:#7a4bb5;color:#5c3690"><b>٥</b>النمو</div>
+          <div class="phase-meta">
+            <h3>ارفع أسعارك وابنِ اسم</h3>
+            <div class="phase-when">الشهر ٥ وما بعده · مستمر</div>
+            <span class="phase-goal" style="color:#5c3690;background:rgba(122,75,181,.1)">الهدف: دخل ثابت ومتزايد</span>
+          </div>
+        </div>
+        <div class="phase-body">
+          <h4><span class="ic">▸</span> إزاي تكبر</h4>
+          <ul class="clean">
+            <li>بعد ٤–٥ تقييمات كويسة، ارفع سعرك تدريجياً ($٢٠ ← $٣٠ ← أكتر).</li>
+            <li>حوّل العملاء لـ <b>اشتراك شهري (Retainer)</b> بدل مشروع واحد — ده الدخل الثابت.</li>
+            <li>تعلّم مجال يكمّلك: <b>تحليل البيانات (GA4)</b> أو <b>الـ AEO/GEO</b> (الظهور في ChatGPT وجوجل) — ده اللي بيرفع قيمتك بمراحل.</li>
+            <li>ابنِ حضورك على لينكدإن وإنستجرام كـ "ميديا باير" — خلّي الشغل يجيلك إنت.</li>
+          </ul>
+          <div class="callout">💡 <b>القاعدة الذهبية:</b> اللي بيعرف إعلانات بس قيمته أقل. اللي بيفهم الاستراتيجية + التحليل + الكرييتف قيمته أضعاف. استثمر في التلاتة.</div>
+          <div class="money"><span class="badge">$٣٠+ / ساعة</span><span>دخل ثابت من عملاء متكررين + مشاريع بالقطعة (صفحة هبوط $٥٠٠–١٥٠٠، حملة كاملة أكتر).</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- WHAT TO LEARN ALONGSIDE -->
+  <section class="reveal">
+    <div class="kicker">تكملة الكورس</div>
+    <h2 class="sec">تتعلم إيه <em>مع</em> الكورس</h2>
+    <p class="sec-note">الكورس بيغطّي المنصات والإعلانات. الأربع حاجات دي بتحوّلك من "حد بيعرف إعلانات" لـ"مسوّق كامل" الشركات بتتنافس عليه.</p>
+    <div class="grid2">
+      <div class="scard">
+        <div class="ico" style="background:rgba(63,107,82,.12);color:#3f6b52">🧭</div>
+        <h3>أساسيات التسويق</h3>
+        <p>الجمهور، القمع، القيمة المضافة، البراند. من غيرها الإعلان مجرد صرف فلوس بدون اتجاه.</p>
+        <span class="lvl">ابدأها من اليوم ١</span>
+      </div>
+      <div class="scard">
+        <div class="ico" style="background:rgba(201,107,63,.12);color:#c96b3f">🎨</div>
+        <h3>صناعة الكرييتف</h3>
+        <p>تصميم على Canva + كتابة نص إعلان يبيع. الإعلان الحلو بيفرق أكتر من الاستهداف نفسه.</p>
+        <span class="lvl">من المرحلة ٢</span>
+      </div>
+      <div class="scard">
+        <div class="ico" style="background:rgba(216,164,65,.14);color:#8a6a17">📊</div>
+        <h3>تحليل البيانات</h3>
+        <p>GA4 وقراءة أرقام الحملات (CPA / ROAS / CTR). اللي متقدرش تقيسه متقدرش تحسّنه.</p>
+        <span class="lvl">من المرحلة ٣</span>
+      </div>
+      <div class="scard">
+        <div class="ico" style="background:rgba(122,75,181,.12);color:#7a4bb5">🤖</div>
+        <h3>الـ AI و الـ AEO</h3>
+        <p>استخدام الـ AI في الكرييتف والتحليل + الظهور في محركات الـ AI. ميزتك التنافسية الأكبر.</p>
+        <span class="lvl">من المرحلة ٥</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHEN TO LOOK FOR WORK -->
+  <section class="reveal">
+    <div class="kicker">التوقيت</div>
+    <h2 class="sec">إمتى بالظبط تدوّر على شغل</h2>
+    <p class="sec-note">أكتر سؤال محيّر. القاعدة: مش لازم تخلّص الكورس، بس متنزلش بدري وإنت فاضي البورتفوليو. ده الترتيب الصح.</p>
+    <div class="rulecard">
+      <h3>🗓️ خريطة التوقيت</h3>
+      <div class="rule">
+        <div class="when">أسبوع ٤–٧</div>
+        <div class="what"><b>ابدأ تدرّب مجاناً.</b> اعرض على محل يعرفه حد من معارفك تظبطله إعلان ببلاش — عشان الخبرة والثقة، مش الفلوس.</div>
+      </div>
+      <div class="rule">
+        <div class="when">أسبوع ٨–١١</div>
+        <div class="what"><b>أول عميل صغير مدفوع.</b> من دايرة معارفك أو السوشيال — محل ملابس، مطعم، صفحة منتج. لسه مش على المنصات.</div>
+      </div>
+      <div class="rule">
+        <div class="when">أسبوع ١٢</div>
+        <div class="what"><b>افتح مستقل و خمسات.</b> بعد ما يبقى معاك ٢–٣ نماذج شغل. ابدأ بالسوق العربي — أرحم على المبتدئ.</div>
+      </div>
+      <div class="rule">
+        <div class="when">أسبوع ١٤</div>
+        <div class="what"><b>افتح Upwork.</b> بروفايل محترف + بورتفوليو + شوية تقييمات من مستقل. هنا العملاء بالدولار.</div>
+      </div>
+      <div class="rule">
+        <div class="when">شهر ٥+</div>
+        <div class="what"><b>ارفع أسعارك وحوّل لاشتراكات.</b> بعد ما تجمع تقييمات كويسة، ابدأ تدوّر على عملاء ثابتين بعقود شهرية.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLATFORMS -->
+  <section class="reveal">
+    <div class="kicker">منصات الفريلانس</div>
+    <h2 class="sec">مستقل ولا Upwork؟</h2>
+    <p class="sec-note">الاتنين مهمين، بس كل واحد ليه دوره ووقته. الترتيب ده مش عشوائي.</p>
+    <div class="plat">
+      <div class="pbox">
+        <h3>🟢 ابدأ هنا · مستقل و خمسات</h3>
+        <div class="sub">السوق العربي — للبداية والتقييمات</div>
+        <ul>
+          <li>منافسة أرحم للمبتدئين</li>
+          <li>تعامل بالعربي أسهل في التواصل والتفاوض</li>
+          <li>عملاء الخليج بيدفعوا كويس للإعلانات</li>
+          <li>تجمع أول تقييمات تبني عليها سمعتك</li>
+        </ul>
+      </div>
+      <div class="pbox">
+        <h3>🔵 اتوسّع هنا · Upwork</h3>
+        <div class="sub">السوق العالمي — للدخل بالدولار</div>
+        <ul>
+          <li>+٥٢٧ وظيفة تسويق مفتوحة يومياً</li>
+          <li>أسعار أعلى ($١٥–٣٥ للساعة للمبتدئ)</li>
+          <li>عملاء من كل العالم وشركات كبيرة</li>
+          <li>محتاج بروفايل قوي وبورتفوليو جاهز الأول</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOT -->
+  <section class="reveal" style="padding-top:10px">
+    <div class="foot">
+      <h3>القاعدة اللي تفضل فاكرها</h3>
+      <p>مش لازم تكون خبير عشان تبدأ تكسب. لازم تكون <b>عملت حاجة حقيقية تعرضها</b>. اتعلّم وطبّق في نفس الوقت — كل محاضرة، نفّذ منها مشروع صغير يدخل بورتفوليوك.</p>
+      <p>الكورس بيديك المهارة. البورتفوليو بيديك الشغل. الاتنين مع بعض.</p>
+    </div>
+    <p class="sign">خطة مبنية على محتوى الكورس المرفوع + بيانات سوق الفريلانس ٢٠٢٦ · عدّل التواريخ حسب سرعتك في المذاكرة</p>
+  </section>
+
+</main>
+
+<script>
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
